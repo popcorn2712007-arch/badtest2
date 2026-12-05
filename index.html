@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESP32 Smart Fan Control</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div>
+    <h1>SMART FAN CONTROL</h1>
+    <p>ESP32-C3 Mini Dashboard</p>
+  </div>
+
+  <div id="wifiStatus" class="wifi disconnected">
+    WiFi: DISCONNECTED
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="status-grid">
+
+    <div class="card">
+      <h3>Temperature</h3>
+      <div class="value">
+        <span id="temperature">--</span>
+        <small>°C</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Humidity</h3>
+      <div class="value">
+        <span id="humidity">--</span>
+        <small>%</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Fan Status</h3>
+      <div id="fanStatus" class="value status-off">OFF</div>
+    </div>
+
+  </section>
+
+  <section class="card">
+    <h2>Operating Mode</h2>
+
+    <div class="mode-buttons">
+      <button id="manualBtn" onclick="setMode('manual')">
+        MANUAL
+      </button>
+
+      <button id="autoBtn" onclick="setMode('auto')">
+        AUTO
+      </button>
+    </div>
+
+    <p>Current Mode:
+      <strong id="currentMode">MANUAL</strong>
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Manual Fan Control</h2>
+
+    <div class="fan-buttons">
+      <button class="on-btn" onclick="fanControl('on')">
+        FAN ON
+      </button>
+
+      <button class="off-btn" onclick="fanControl('off')">
+        FAN OFF
+      </button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Automatic Temperature</h2>
+
+    <label for="thresholdOn">Turn ON at (°C)</label>
+    <input type="number" id="thresholdOn" value="30" step="0.5">
+
+    <label for="thresholdOff">Turn OFF at (°C)</label>
+    <input type="number" id="thresholdOff" value="28.5" step="0.5">
+
+    <button class="save-btn" onclick="saveThreshold()">
+      SAVE SETTINGS
+    </button>
+
+    <p class="hint">
+      พัดลมเปิดเมื่ออุณหภูมิสูงถึงค่าที่กำหนด
+      และปิดเมื่ออุณหภูมิลดลงถึงค่าปิด
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Fan Timer</h2>
+
+    <label for="timerMinutes">ตั้งเวลาปิดพัดลม (นาที)</label>
+    <input type="number" id="timerMinutes" min="1" max="1440" value="10">
+
+    <button class="save-btn" onclick="startTimer()">
+      START TIMER
+    </button>
+
+    <button class="cancel-btn" onclick="cancelTimer()">
+      CANCEL TIMER
+    </button>
+
+    <p id="timerStatus">Timer: OFF</p>
+  </section>
+
+  <section class="card">
+    <h2>Device Information</h2>
+
+    <p>WiFi Status: <strong id="wifiText">Disconnected</strong></p>
+    <p>IP Address: <strong id="ipAddress">--</strong></p>
+    <p>Sensor: <strong id="sensorStatus">Waiting...</strong></p>
+    <p>Device: ESP32-C3 Mini</p>
+  </section>
+
+</main>
+
+<footer>
+  ESP32-C3 MINI SMART FAN CONTROL
+</footer>
+
+<script src="/script.js"></script>
+
+</body>
+</html>
